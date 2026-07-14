@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Criar Conta | FinanceFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-body">
+
+  <main class="login-container">
+    <section class="login-card">
+      <h1>Criar conta</h1>
+      <p>Cadastre-se para acessar o FinanceFlow</p>
+
+      {% if erro %}
+        <div class="erro">{{ erro }}</div>
+      {% endif %}
+
+      {% if sucesso %}
+        <div class="sucesso">{{ sucesso }}</div>
+      {% endif %}
+
+      <form action="/cadastro" method="POST">
+        <label>Nome</label>
+        <input type="text" name="nome" placeholder="Seu nome" required>
+
+        <label>Empresa</label>
+        <input type="text" name="empresa" placeholder="Sua empresa" required>
+
+        <label>E-mail</label>
+        <input type="email" name="email" placeholder="seuemail@email.com" required>
+
+        <label>Senha</label>
+        <input type="password" name="senha" placeholder="Crie uma senha" required>
+
+        <button type="submit">Criar conta</button>
+      </form>
+
+      <small>
+        Já tem conta? <a href="/login">Entrar</a>
+      </small>
+    </section>
+  </main>
+
+</body>
+</html>

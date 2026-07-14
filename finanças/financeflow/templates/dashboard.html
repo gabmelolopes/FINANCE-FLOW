@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | FinanceFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h1>FinanceFlow</h1>
+
+  <nav>
+    <a class="active" href="/">Dashboard</a>
+    <a href="/adicionar">Nova transação</a>
+    <a href="/relatorio">Exportar CSV</a>
+
+    {% if email == "admin@financeflow.com" %}
+      <a href="/usuarios">Gerenciar usuários</a>
+    {% endif %}
+    <a href="/logout">Sair</a>
+</nav>
+  </aside>
+
+  <main class="content">
+    <header class="header">
+      <div>
+        <p>Bem-vindo, {{ usuario }}</p>
+        <h2>Visão Financeira</h2>
+      </div>
+
+      <a class="header-btn" href="/adicionar">+ Nova transação</a>
+    </header>
+
+    <section class="cards">
+      <div class="card">
+        <p>Faturamento</p>
+        <h3>R$ {{ "%.2f"|format(dados.faturamento) }}</h3>
+        <span class="positive">Receitas totais</span>
+      </div>
+
+      <div class="card">
+        <p>Despesas</p>
+        <h3>R$ {{ "%.2f"|format(dados.despesas) }}</h3>
+        <span class="negative">Custos totais</span>
+      </div>
+
+      <div class="card">
+        <p>Lucro líquido</p>
+        <h3>R$ {{ "%.2f"|format(dados.lucro) }}</h3>
+        <span class="{% if dados.lucro >= 0 %}positive{% else %}negative{% endif %}">
+          Resultado atual
+        </span>
+      </div>
+
+      <div class="card">
+        <p>Margem</p>
+        <h3>{{ dados.margem }}%</h3>
+        <span class="positive">Indicador financeiro</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <h3>Análise visual</h3>
+          <span>Resumo financeiro</span>
+        </div>
+
+        <div class="bar-area">
+          <div class="bar-card">
+            <span>Faturamento</span>
+            <div class="bar-bg">
+              <div class="bar positive-bar" style="width: 85%;"></div>
+            </div>
+          </div>
+
+          <div class="bar-card">
+            <span>Despesas</span>
+            <div class="bar-bg">
+              <div class="bar negative-bar" style="width: 55%;"></div>
+            </div>
+          </div>
+
+          <div class="bar-card">
+            <span>Lucro</span>
+            <div class="bar-bg">
+              <div class="bar profit-bar" style="width: 70%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel ai-panel">
+        <h3>FlowMind AI</h3>
+        <p>{{ dados.alerta }}</p>
+
+        <div class="recommendation">
+          <strong>Recomendação:</strong>
+          acompanhe os custos por categoria e revise despesas recorrentes.
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h3>Transações recentes</h3>
+        <span>{{ transacoes|length }} registros</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th>Tipo</th>
+            <th>Valor</th>
+            <th>Data</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for t in transacoes %}
+          <tr>
+            <td>{{ t[1] }}</td>
+            <td>{{ t[2] }}</td>
+            <td>
+              <span class="{% if t[3] == 'Entrada' %}tag entrada{% else %}tag saida{% endif %}">
+                {{ t[3] }}
+              </span>
+            </td>
+            <td>R$ {{ "%.2f"|format(t[4]) }}</td>
+            <td>{{ t[5] }}</td>
+            <td>
+              <a class="delete-btn" href="/excluir/{{ t[0] }}">Excluir</a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" class="empty">
+              Nenhuma transação cadastrada ainda.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+</body>
+</html>
